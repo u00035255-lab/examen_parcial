@@ -27,13 +27,30 @@ form.addEventListener('submit', (e) => {
   spinner.classList.remove('d-none');
   label.textContent = 'Verificando...';
 
-  setTimeout(() => {
-    btn.disabled = false;
-    spinner.classList.add('d-none');
-    label.textContent = 'Iniciar sesión';
-    errorBox.textContent = 'El correo o la contraseña no son correctos.';
-    errorBox.classList.remove('d-none');
-    password.value = '';
-    password.focus();
-  }, 1200);
+  fetch('login.php', { method: 'POST', body: new URLSearchParams({
+    email: email.value.trim(),
+    password: password.value
+  }) })
+    .then((res) => {
+      if (res.ok) {
+        window.location.href = 'bienvenida.html';
+        return;
+      }
+      if (res.status === 401) {
+        showError('El correo o la contraseña no son correctos.');
+        password.value = '';
+        password.focus();
+      } else {
+        showError('Error del servidor. Inténtalo más tarde.');
+      }
+    })
+    .catch(() => showError('No se pudo conectar con el servidor.'));
 });
+
+function showError(message) {
+  btn.disabled = false;
+  spinner.classList.add('d-none');
+  label.textContent = 'Iniciar sesión';
+  errorBox.textContent = message;
+  errorBox.classList.remove('d-none');
+}
