@@ -1,6 +1,6 @@
 <?php
 
-$dbHost = 'localhost';
+$dbHost = '0.0.0.0';
 $dbUser = 'henry';
 $dbPass = '123';
 
