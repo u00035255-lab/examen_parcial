@@ -1,5 +1,6 @@
 <?php
-// Datos de conexión (los mismos que en logincrud.sql)
+
+$dbHost = 'localhost';
 $dbUser = 'henry';
 $dbPass = '123';
 
@@ -12,7 +13,7 @@ $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
 
 try {
-    $db = new PDO('mysql:host=localhost;dbname=logincrud;charset=utf8mb4', $dbUser, $dbPass, [
+    $db = new PDO("mysql:host=$dbHost;dbname=logincrud;charset=utf8mb4", $dbUser, $dbPass, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
     ]);
 
